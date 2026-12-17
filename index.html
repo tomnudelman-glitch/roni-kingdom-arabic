@@ -414,21 +414,9 @@ button.hw.on{background:var(--ms);color:var(--mi);border-bottom-style:solid}
 .lk-root{font-size:38px;line-height:1.5;text-align:center;letter-spacing:2px}
 .lk-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;font-size:15px}
 .lk-line>span:first-child{color:var(--muted);font-weight:600}
-.lk-pat{font-size:26px}
-.lk-cols{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
-.lk-col{display:flex;flex-direction:column;align-items:center;border-radius:12px;min-width:44px;padding:2px 6px;border:2px solid var(--line);background:var(--surface-2);color:var(--ink)}
-.lk-col .lk-p{font-size:18px;line-height:1.5;opacity:.75}
-.lk-col .lk-a{font-size:30px;line-height:1.5}
-.lk-col.s0{background:var(--h-teal-s);color:var(--h-teal-i);border-color:var(--h-teal)}
-.lk-col.s1{background:var(--h-orange-s);color:var(--h-orange-i);border-color:var(--h-orange)}
-.lk-col.s2{background:var(--h-purple-s);color:var(--h-purple-i);border-color:var(--h-purple)}
-.lk-col.s3{background:var(--h-blue-s);color:var(--h-blue-i);border-color:var(--h-blue)}
-.lk-col.ad{opacity:.85}
-.lk-legend{display:flex;flex-wrap:wrap;gap:6px;font-size:12px;font-weight:600}
-.lk-legend span{padding:2px 8px;border-radius:10px;background:var(--surface-2);color:var(--muted)}
-.lk-legend .s0{background:var(--h-teal-s);color:var(--h-teal-i)}
-.lk-legend .s1{background:var(--h-orange-s);color:var(--h-orange-i)}
-.lk-legend .s2{background:var(--h-purple-s);color:var(--h-purple-i)}
+.lk-pat{font-size:30px}
+.lk-bin{display:flex;flex-direction:column;gap:6px;background:var(--surface-2);border-radius:16px;padding:10px 14px}
+.lk-binname{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .lk-table{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .lk-table>div{background:var(--surface-2);border-radius:14px;padding:6px 12px;display:flex;flex-direction:column}
 .lk-table span{font-size:12px;color:var(--muted);font-weight:600}
@@ -2712,6 +2700,7 @@ var BNB_FORMS=[
   {n:6,r:'VI',ar:'تَفَاعَلَ',note:'ת׳ בהתחלה ואלף אחרי האות הראשונה'},
   {n:7,r:'VII',ar:'اِنْفَعَلَ',note:'ان בהתחלה'},
   {n:8,r:'VIII',ar:'اِفْتَعَلَ',note:'ת׳ נכנסת אחרי האות הראשונה של השורש'},
+  {n:9,r:'IX',ar:'اِفْعَلَّ',note:'אלף בהתחלה ושדה על האות האחרונה'},
   {n:10,r:'X',ar:'اِسْتَفْعَلَ',note:'است בהתחלה'}
 ];
 function bnbForm(n){ return BNB_FORMS.filter(function(f){return f.n===n;})[0]; }
@@ -2955,8 +2944,24 @@ var LK_TYPE={v:'פועל',n:'שם עצם',adj:'שם תואר',pron:'כינוי �
 var LK_PERS=['אני','אתה (ז׳)','את (נ׳)','הוא','היא','אנחנו','אתם','אתן','הם','הן'];
 var LK_PSUF=['ت','ت','ت','','ت','نا','تم','تن','وا','ن'];
 var LK_PEND=['ـْتُ','ـْتَ','ـْتِ','','ـَتْ','ـْنَا','ـْتُمْ','ـْتُنَّ','ـُوا','ـْنَ'];
-var LK_PH=['ف','ع','ل','ل'];
-var LK_Q={n:'רבוע',r:'רבוע',ar:'فَعْلَلَ'};
+var LK_Q={n:'רבוע',r:'רבוע',ar:'فَعْلَلَ',note:'פועל עם ארבע אותיות שורש'};
+var LK_BIN={
+  1:{ex:'كَتَبَ',he:'כתב',m:'הבניין הבסיסי, אליו משווים את כל הבניינים'},
+  2:{ex:'عَلَّمَ',he:'לימד',m:'גורם לאחר לעשות / מחזק את הפעולה (בדומה לפִּעֵל)'},
+  3:{ex:'سَافَرَ',he:'נסע',m:'פעולה כלפי מישהו או יחד עם מישהו'},
+  4:{ex:'أَرْسَلَ',he:'שלח',m:'גרימה: גורם למשהו לקרות (בדומה להִפְעִיל)'},
+  5:{ex:'تَعَلَّمَ',he:'למד',m:'הפעולה חוזרת אל העושה (בדומה להִתְפַּעֵל). מכונה בניין הפתחות'},
+  6:{ex:'تَرَاسَلَ',he:'התכתב',m:'פעולה הדדית, זה עם זה. מכונה בניין הפתחות'},
+  7:{ex:'اِنْقَسَمَ',he:'התחלק',m:'סביל (בדומה לנִפְעַל)'},
+  8:{ex:'اِجْتَمَعَ',he:'התאסף, נפגש',m:'פעולה חוזרת או הדדית'},
+  9:{ex:'',he:'',m:'צבעים ומומים. בניין נדיר'},
+  10:{ex:'اِسْتَفْهَمَ',he:'ביקש הסבר, שאל',m:'בקשה: ביקש ש... / חשב ש...'}};
+var LK_EXTRA=[
+  ['دَرَسَ','למד','د ر س',1],['سَمِعَ','שמע','س م ع',1],['فَهِمَ','הבין','ف ه م',1],['لَعِبَ','שיחק','ل ع ب',1],
+  ['كَبُرَ','גדל','ك ب ر',1],['طَلَبَ','ביקש','ط ل ب',1],['هَرَبَ','ברח','ه ر ب',1],
+  ['عَلَّمَ','לימד','ع ل م',2],['سَاعَدَ','עזר','س ع د',3],['أَرْسَلَ','שלח','ر س ل',4],
+  ['تَعَلَّمَ','למד','ع ل م',5],['تَكَلَّمَ','דיבר','ك ل م',5],['تَرَاسَلَ','התכתב','ر س ل',6],
+  ['اِنْقَسَمَ','התחלק','ق س م',7],['اِسْتَفْهَمَ','ביקש הסבר, שאל','ف ه م',10]];
 var LK_X=[
   {f:'يَسْكُنُ',lem:'سَكَنَ',he:'גר',root:'س ك ن',form:1,t:'הווה',p:3,pre:1,suf:0},
   {f:'يَزُور',lem:'زَارَ',he:'ביקר',root:'ز و ر',form:1,t:'הווה',p:3,pre:1,suf:0},
@@ -2999,6 +3004,13 @@ function lkBuild(){
   [['قَرَأَ','קרא','ق ر أ',['قَرَأْتُمْ','قَرَأْتُنَّ','قَرَأْنَا','قَرَأُوا','قَرَأْنَ'],[6,7,5,8,9]],
    ['بَدَأَ','התחיל','ب د أ',['بَدَأْتُمْ','بَدَأْتُنَّ','بَدَأْنَا','بَدَأُوا','بَدَأْنَ'],[6,7,5,8,9]]].forEach(function(x){
     x[3].forEach(function(f,i){ addVf(f,{lem:x[0],he:x[1],root:x[2].split(' '),form:1,t:'עבר',p:x[4][i],f:f}); });
+  });
+  LK_EXTRA.forEach(function(x){
+    var base=x[0].slice(0,-1), have=BNB_V.some(function(v){ return lkN(v.ar)===lkN(x[0]); });
+    if(have) return;
+    [base+'ْتُ',base+'ْتَ',base+'ْتِ',x[0],base+'َتْ',base+'ْنَا',base+'ْتُمْ',base+'ْتُنَّ',base+'ُوا',base+'ْنَ'].forEach(function(f,p){
+      addVf(f,{lem:x[0],he:x[1],root:x[2].split(' '),form:x[3],t:'עבר',p:p,f:f,src:'דף התרגול'});
+    });
   });
   LK_X.forEach(function(x){ addVf(x.f,{lem:x.lem,he:x.he,root:x.root.split(' '),form:x.form,t:x.t,p:x.p,pre:x.pre,suf:x.suf,f:x.f}); });
   LK.ix=ix;
@@ -3070,52 +3082,6 @@ function lkParse(units){
   return out;
 }
 function lkU(units,a,b){ return units.slice(a,b).map(function(u){return u.c+u.m;}).join(''); }
-function lkSlots(units,root){
-  var cols=[], i=0, k, n=units.length;
-  for(k=0;k<root.length;k++){
-    var rl=lkRn(root[k]), weak=(rl==='و'||rl==='ي'), hit=-1, j;
-    if(!weak){
-      for(j=i;j<n;j++){ if(lkRn(units[j].c)===rl){ hit=j; break; } }
-    } else {
-      var cu=units[i]?lkRn(units[i].c):'', nu=units[i+1]?lkRn(units[i+1].c):'';
-      if(k===0){ for(j=i;j<n;j++){ if(lkRn(units[j].c)==='ت'&&units[j].ms.indexOf('ّ')>=0){ hit=j; break; } } }
-      if(hit<0&&cu===rl) hit=i;
-      else if(hit<0&&(cu==='ا'||cu==='و'||cu==='ي')&&!(cu==='ا'&&nu===rl)) hit=i;
-    }
-    if(hit>=0){
-      var q; for(q=i;q<hit;q++) cols.push({u:units[q],slot:null});
-      var col={u:units[hit],slot:k,rl:rl};
-      if(units[hit].ms.indexOf('ّ')>=0&&root[k+1]&&lkRn(root[k+1])===rl&&!weak){ col.dbl=true; k++; }
-      cols.push(col); i=hit+1;
-    } else cols.push({u:null,slot:k,ghost:true,rl:rl});
-  }
-  for(;i<n;i++) cols.push({u:units[i],slot:null});
-  return cols;
-}
-function lkPattern(cols){
-  return cols.map(function(c){
-    if(c.ghost) return '';
-    if(c.slot!==null) return LK_PH[Math.min(c.slot,3)]+(c.dbl?LK_PH[Math.min(c.slot+1,3)]:'')+c.u.m;
-    return c.u.c+c.u.m;
-  }).join('');
-}
-function lkColsHtml(cols,root){
-  var notes=[];
-  var h='<div class="lk-cols" role="img" aria-label="התאמת אותיות השורש למשקל">'+cols.map(function(c){
-    var top, bot, cls;
-    if(c.slot!==null){
-      top=LK_PH[Math.min(c.slot,3)]+(c.dbl?LK_PH[Math.min(c.slot+1,3)]:'');
-      cls='s'+(Math.min(c.slot,3));
-      if(c.ghost){ bot='∅'; notes.push('האות '+root[c.slot]+' של השורש לא מופיעה בצורה הזאת.'); }
-      else {
-        bot=c.u.c+c.u.m;
-        if(lkRn(c.u.c)!==c.rl&&!(c.rl==='ء')) notes.push('האות '+root[c.slot]+' של השורש מופיעה כאן כ־'+c.u.c+'.');
-      }
-    } else { top=c.u.c; bot=c.u.c+c.u.m; cls='ad'; }
-    return '<div class="lk-col '+cls+'"><span class="lk-p ar">'+esc(top)+'</span><span class="lk-a ar">'+esc(bot)+'</span></div>';
-  }).join('')+'</div>';
-  return {h:h,notes:notes};
-}
 var LK_SPEC={
   'به':function(u){ return {segs:[{role:'pre',t:lkU(u,0,1),l:'ב־ (מילת יחס)'},{role:'suf',t:lkU(u,1,2),l:'סיומת: אותו / שלו'}],root:null}; },
   'بشان':function(u){ return {segs:[{role:'pre',t:lkU(u,0,1),l:'ב־ (מילת יחס)'},{role:'stem',t:lkU(u,1,u.length),l:'שֵׁאן: עניין'}],root:['ش','أ','ن'],stem:[1,u.length]}; },
@@ -3195,30 +3161,29 @@ function lkSegsHtml(an){
   if(!hasAff) h+='<div class="muted" style="font-size:14px">אין כאן תחילית או סיומת.</div>';
   return h+(an.notes||[]).map(function(t){return '<div class="muted" style="font-size:14px">'+esc(t)+'</div>';}).join('');
 }
+function lkBinHtml(v){
+  var f=v.form==='q'?LK_Q:bnbForm(v.form), d=v.form==='q'?null:LK_BIN[v.form];
+  var h='<div class="lk-bin"><div class="lk-binname"><span class="ar lk-pat">'+esc(f.ar)+'</span>'+
+    '<b>'+(v.form==='q'?'פועל מרובע':(v.form===1?'הבניין הבסיסי':'בניין'))+'</b></div>';
+  if(d){
+    h+='<div style="font-size:15px;line-height:1.6">'+esc(d.m)+'</div>';
+    if(d.ex) h+='<div class="lk-line"><span>דוגמה</span><b class="ar" style="font-size:24px">'+esc(d.ex)+'</b><span class="muted">'+esc(d.he)+'</span></div>';
+  } else h+='<div style="font-size:15px;line-height:1.6">'+esc(f.note)+'.</div>';
+  if(f.note&&d) h+='<div class="muted" style="font-size:14px">איך מזהים: '+esc(f.note)+'</div>';
+  if(v.form!==1&&v.form!=='q'&&v.note) h+='<div class="muted" style="font-size:14px">'+esc(v.note)+'</div>';
+  return h+'</div>';
+}
 function lkRootHtml(an){
   var root=an.root;
   if(!root||!root.length){
     var t=an.verb?'':({pron:'כינוי',dem:'כינוי',prep:'מילת יחס',part:'מילית',q:'מילת שאלה',conj:'מילת חיבור',name:'שם פרטי או מקום',np:'שם פרטי או מקום',phrase:'צירוף'}[an.host]||'מילה שאולה או מילה בלי שורש ברור');
     return '<div class="muted" style="font-size:15px">אין שורש: '+esc(t)+'.</div>';
   }
-  var stemU=an.stemU||an.units;
-  var cols=lkSlots(stemU,root), res=lkColsHtml(cols,root);
   var h='<div class="lk-root ar" aria-label="שורש">'+esc(root.join(' – '))+'</div>';
   if(an.verb){
-    var f=an.verb.form==='q'?LK_Q:bnbForm(an.verb.form);
-    var lc=lkSlots(an.lemUnits,root), pat=lkPattern(lc);
-    h+='<div class="lk-line"><span>בניין</span><b>'+(f.n==='רבוע'?'פועל מרובע (4 אותיות שורש)':'בניין '+f.r)+'</b><span class="ar lk-pat">'+esc(f.ar)+'</span></div>';
-    if(f.note) h+='<div class="muted" style="font-size:14px">'+esc(f.note)+'</div>';
-    h+='<div class="lk-line"><span>צורת המילון</span><b class="ar" style="font-size:24px">'+esc(an.lemma)+'</b><span class="muted">'+esc(an.he)+'</span></div>';
-    h+='<div class="lk-line"><span>המשקל עם אותיות השורש</span><span class="ar lk-pat">'+esc(pat)+'</span></div>';
-    h+='<div class="lbl">איך הצורה הזאת יושבת על המשקל</div>'+res.h;
-  } else {
-    var lc2=lkSlots(an.lemUnits,root);
-    h+='<div class="lk-line"><span>משקל</span><span class="ar lk-pat">'+esc(lkPattern(lc2))+'</span></div>'+
-       '<div class="lbl">איך המילה יושבת על המשקל</div>'+res.h;
+    h+='<div class="lk-line"><span>צורת המילון</span><b class="ar" style="font-size:24px">'+esc(an.lemma)+'</b><span class="muted">'+esc(an.he)+'</span></div>'+
+       '<div class="lbl">בניין</div>'+lkBinHtml(an.verb);
   }
-  h+='<div class="lk-legend"><span class="s0">האות הראשונה בשורש (ف)</span><span class="s1">השנייה (ع)</span><span class="s2">השלישית (ل)</span><span class="ad">תוספת של המשקל</span></div>';
-  var seen={}; res.notes.forEach(function(t){ if(!seen[t]){ seen[t]=1; h+='<div class="muted" style="font-size:14px">'+esc(t)+'</div>'; } });
   return h;
 }
 function lkVerbHtml(an){
@@ -3226,7 +3191,7 @@ function lkVerbHtml(an){
   return '<div class="lk-table">'+
     '<div><span>זמן</span><b>'+esc(v.t)+'</b></div>'+
     '<div><span>גוף</span><b>'+esc(LK_PERS[v.p])+'</b></div>'+
-    '<div><span>בניין</span><b>'+(f.n==='רבוע'?'מרובע':'בניין '+f.r)+'</b></div>'+
+    '<div><span>בניין</span><b class="ar" style="font-size:22px">'+esc(f.ar)+'</b></div>'+
     '<div><span>שורש</span><b class="ar" style="font-size:22px">'+esc(v.root.join(' – '))+'</b></div></div>';
 }
 function lkSentsHtml(key){
@@ -3253,12 +3218,12 @@ function lkCard(an,key){
     '<div class="lk-he">'+esc(an.verb?(an.he||''):(an.he||''))+'</div>'+
     '<div class="lk-chips"><span class="chip">'+esc(typ)+'</span>'+
     (an.verb?'<span class="chip">'+esc(an.verb.t)+'</span><span class="chip">'+esc(LK_PERS[an.verb.p])+'</span>':'')+
-    (an.rec&&an.rec.page?'<span class="chip soft">'+esc(pgLabel(an.rec))+'</span>':'')+'</div></div>';
+    (an.rec&&an.rec.page?'<span class="chip soft">'+esc(pgLabel(an.rec))+'</span>':(an.verb&&an.verb.src?'<span class="chip soft">'+esc(an.verb.src)+'</span>':''))+'</div></div>';
   var parts='';
   if(an.verb) parts+=lkVerbHtml(an);
   if(an.r&&an.r.ent&&an.r.ent.kind==='np') parts+='<div class="muted" style="font-size:14px">חלק מהשם: '+esc(an.r.ent.rec.arabic)+' ('+esc(an.r.ent.rec.hebrew)+')</div>';
   if(LK.a) parts+='<div class="lk-sec"><div class="lbl">פירוק לתחילית, גזע וסיומת</div>'+lkSegsHtml(an)+'</div>';
-  if(LK.r) parts+='<div class="lk-sec"><div class="lbl">שורש ומשקל</div>'+lkRootHtml(an)+'</div>';
+  if(LK.r) parts+='<div class="lk-sec"><div class="lbl">'+(an.verb?'שורש ובניין':'שורש')+'</div>'+lkRootHtml(an)+'</div>';
   return '<div class="lk-card">'+head+parts+lkSentsHtml(key)+'</div>';
 }
 function lkResults(){
@@ -3284,7 +3249,7 @@ function lookup(){
   setView(bar('ניתוח מילה','')+
     '<div class="stack"><input class="search ar" id="lkq" type="search" dir="rtl" lang="ar" placeholder="כתבו מילה בערבית" aria-label="מילה לניתוח" autocomplete="off" autocapitalize="off" spellcheck="false">'+
     '<div class="muted" style="font-size:14px">המילה צריכה להיות מהחומר. אפשר להקליד עם ניקוד או בלי, ועם תחילית או סיומת.</div>'+
-    '<div class="seg" role="group" aria-label="מה להציג"><button data-act="lktog" data-v="a" aria-pressed="'+LK.a+'">פירוק תחילית וסיומת</button><button data-act="lktog" data-v="r" aria-pressed="'+LK.r+'">שורש ומשקל</button></div>'+
+    '<div class="seg" role="group" aria-label="מה להציג"><button data-act="lktog" data-v="a" aria-pressed="'+LK.a+'">פירוק תחילית וסיומת</button><button data-act="lktog" data-v="r" aria-pressed="'+LK.r+'">שורש ובניין</button></div>'+
     '<div id="lkdyn" class="stack">'+lkResults()+'</div></div>');
 }
 ACT.lktog=function(d,el){
