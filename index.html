@@ -162,7 +162,9 @@ h1,h2,h3{text-wrap:balance;font-family:var(--disp)}
 .hero>*{position:relative;z-index:1}
 .hero .t{font-family:var(--disp);font-size:22px;font-weight:700;line-height:1.25}
 .hero .btn{background:var(--h-teal-o);color:var(--h-teal-i);align-self:flex-start;width:auto;min-height:48px;font-size:16px;padding:0 22px}
-.field{display:flex;flex-direction:column;gap:6px}
+.field{display:flex;align-items:center;gap:10px}
+.field .lbl{flex:none}
+.field .sel{min-height:44px}
 .sel{width:100%;min-height:48px;border-radius:14px;border:2px solid var(--line);background:var(--surface);color:var(--ink);padding:0 12px}
 .tiles{display:flex;flex-direction:column;border-top:1px solid var(--line)}
 .tile{background:var(--ms);color:var(--mi);border-radius:20px;padding:14px;border:0;text-align:start;display:flex;flex-direction:column;gap:10px;text-decoration:none;box-shadow:0 1px 0 var(--m);min-height:112px}
@@ -525,59 +527,59 @@ h1,h2,h3{font-weight:400}
 /* ledger tabs across the top of the sheet */
 .tabs{gap:0;margin-bottom:0;border-bottom:1px solid var(--line);flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}
 .tabs::-webkit-scrollbar{display:none}
-.tabs button{flex:1 0 auto;min-width:0;border:1px solid transparent;border-bottom:0;border-radius:7px 7px 0 0;background:transparent;color:var(--muted);min-height:40px;padding:0 14px;margin-bottom:-1px;font-size:15px}
+.tabs button{flex:1 0 auto;min-width:0;border:1px solid transparent;border-bottom:0;border-radius:7px 7px 0 0;background:transparent;color:var(--muted);min-height:38px;padding:0 9px;margin-bottom:-1px;font-size:14px}
 .tabs button[aria-pressed="true"]{background:var(--bg);border-color:var(--line);color:var(--ink)}
-.pager{padding-top:16px}
+.pager{padding-top:12px}
 
 /* the cover photograph */
 .cover{position:relative;margin-inline:calc(-1 * max(16px,env(safe-area-inset-right,0px))) calc(-1 * max(16px,env(safe-area-inset-left,0px)));background:#0B1016 var(--cover) center 28% / cover no-repeat;isolation:isolate}
 .cover::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(9,13,18,.94) 6%,rgba(9,13,18,.45) 48%,rgba(9,13,18,.62));z-index:0}
 .cover>*{position:relative;z-index:1}
-.cover-home{height:148px;display:flex;flex-direction:column;justify-content:flex-end;padding:0 16px 12px;color:#F2EBDB;margin-bottom:0}
-.cover-home .ar{font-size:26px;line-height:1.4;color:#E8C77C}
-.cover-home h1{font-size:23px;line-height:1.25;color:#F6F0E2}
-.cover-home .sub{font-size:13px;color:#BDB4A1;margin-top:2px}
-.rule-brass{height:1px;background:linear-gradient(to left,transparent,#C9A227 18%,#C9A227 82%,transparent);margin:7px 0 8px;opacity:.85}
+.cover-home{height:118px;display:flex;flex-direction:column;justify-content:flex-end;padding:0 16px 10px;color:#F2EBDB;margin-bottom:0}
+.cover-home .ar{font-size:22px;line-height:1.35;color:#E8C77C}
+.cover-home h1{font-size:21px;line-height:1.2;color:#F6F0E2}
+.cover-home .sub{font-size:12px;color:#BDB4A1;margin-top:1px}
+.rule-brass{height:1px;background:linear-gradient(to left,transparent,#C9A227 18%,#C9A227 82%,transparent);margin:6px 0 7px;opacity:.85}
 
 /* ruled index: every drill is a line in the table of contents */
 .idx{display:flex;flex-direction:column;border-top:1px solid var(--line)}
-.row{position:relative;display:flex;align-items:center;gap:12px;width:100%;text-align:start;color:inherit;text-decoration:none;background:transparent;border:0;border-bottom:1px solid var(--line);padding:11px 2px;min-height:62px;font-family:var(--ui)}
+.row{position:relative;display:flex;align-items:center;gap:11px;width:100%;text-align:start;color:inherit;text-decoration:none;background:transparent;border:0;border-bottom:1px solid var(--line);padding:8px 2px;min-height:54px;font-family:var(--ui)}
 .row::before{content:"";position:absolute;inset-inline-start:-6px;top:-1px;bottom:-1px;width:3px;background:var(--m);opacity:0}
 .row:active::before,.row.on::before{opacity:1}
 .row:active{background:color-mix(in srgb,var(--m) 7%,transparent)}
-.row .ico{flex:none;width:34px;height:34px;display:grid;place-items:center;color:var(--mi);background:var(--ms);border:1px solid color-mix(in srgb,var(--m) 30%,transparent);border-radius:5px}
+.row .ico{flex:none;width:32px;height:32px;display:grid;place-items:center;color:var(--mi);background:var(--ms);border:1px solid color-mix(in srgb,var(--m) 30%,transparent);border-radius:5px}
 .row .ico svg{width:19px;height:19px}
 .row .t{flex:1;min-width:0}
 .row .t{display:block}
-.row .n{display:block;font-family:var(--disp);font-size:17px;line-height:1.35}
-.row .d{display:block;font-size:13px;color:var(--muted);line-height:1.4}
+.row .n{display:block;font-family:var(--disp);font-size:16px;line-height:1.3}
+.row .d{display:block;font-size:12.5px;color:var(--muted);line-height:1.35}
 .row .meta{flex:none;font-size:12px;color:var(--muted);text-align:end;font-variant-numeric:tabular-nums}
 .row.lead .n{font-size:19px}
 .row.lead .ico{width:40px;height:40px;background:var(--m);color:var(--mo)}
 .row.lead .ico svg{width:22px;height:22px}
 
 /* section heading: a title with a rule running off to the edge */
-.sec{display:flex;align-items:center;gap:10px;margin:18px 0 2px}
+.sec{display:flex;align-items:center;gap:10px;margin:12px 0 2px}
 .sec h2{font-family:var(--disp);font-size:16px;line-height:1.2;white-space:nowrap}
 .sec i{flex:1;height:1px;background:var(--line)}
 .sec span{font-size:12px;color:var(--muted);white-space:nowrap}
 
 /* today's practice: a ruled block, not a card */
-.today{display:flex;flex-direction:column;gap:3px;padding:2px 0 12px}
+.today{display:flex;flex-direction:column;gap:2px;padding:0 0 8px}
 .today .k{font-size:13px;color:var(--muted)}
-.today .t{font-family:var(--disp);font-size:25px;line-height:1.2}
+.today .t{font-family:var(--disp);font-size:23px;line-height:1.2}
 .today .s{font-size:14px;color:var(--muted)}
-.today .btn{margin-top:10px;width:auto;align-self:flex-start;min-height:46px;padding:0 26px;font-size:16px}
+.today .btn{margin-top:8px;width:auto;align-self:flex-start;min-height:44px;padding:0 24px;font-size:16px}
 
 /* start screen: the photograph, full bleed */
-.start{min-height:100vh;justify-content:flex-end;gap:0;text-align:start;align-items:stretch;padding:28px max(18px,env(safe-area-inset-right,0px)) calc(26px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px))}
+.start{min-height:100vh;min-height:100svh;justify-content:flex-end;gap:0;text-align:start;align-items:stretch;padding:24px max(18px,env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px))}
 .start.cover{margin-inline:0}
-.start .btn{margin-top:18px}
-.start .about{margin-top:22px;background:transparent;border-radius:0;box-shadow:none;border-top:1px solid rgba(242,235,219,.28);color:#D8CFBC;max-width:none}
-.start .about summary{padding:0;font-family:var(--ui);font-weight:400;font-size:15px;min-height:44px;color:#D8CFBC}
+.start .btn{margin-top:14px}
+.start .about{margin-top:16px;background:transparent;border-radius:0;box-shadow:none;border-top:1px solid rgba(242,235,219,.28);color:#D8CFBC;max-width:none}
+.start .about summary{padding:0;font-family:var(--ui);font-weight:400;font-size:14px;min-height:40px;color:#D8CFBC}
 .start .about .abt{padding:0 0 12px;color:#D8CFBC;font-size:14px}
-.start .ar-ttl{font-family:var(--ar);font-size:42px;line-height:1.5;color:#E8C77C}
-.start h1{font-size:30px;font-weight:400;line-height:1.2;color:#F6F0E2}
+.start .ar-ttl{font-family:var(--ar);font-size:34px;line-height:1.4;color:#E8C77C}
+.start h1{font-size:27px;font-weight:400;line-height:1.2;color:#F6F0E2}
 .start .sub{font-family:var(--disp);font-size:19px;font-weight:400;line-height:1.35;color:#F6F0E2}
 .start .kicker{font-size:14px;color:#C6BCA8}
 .start .btn{width:auto;align-self:flex-start;background:#C9A227;color:#15202B;border-color:#C9A227;font-size:17px;padding:0 34px;margin-top:4px}
@@ -881,45 +883,43 @@ function home(){
   function wide(cls,href,ico,n,d,lead){ return '<a class="row '+(lead?'lead ':'')+cls+'" href="'+href+'"><span class="ico">'+ico+'</span><span class="t"><span class="n">'+n+'</span><span class="d">'+d+'</span></span></a>'; }
   function sec(t,note){ return '<div class="sec"><h2>'+t+'</h2><i></i>'+(note?'<span>'+note+'</span>':'')+'</div>'; }
   var pMain='<div class="stack" style="gap:6px">'+heroHtml+
-    sec('מה לתרגל')+
-    '<div class="field"><select class="sel" id="scope" aria-label="מה לתרגל">'+optHtml+'</select></div>'+
+    '<div class="field"><span class="lbl">מה לתרגל</span><select class="sel" id="scope" aria-label="מה לתרגל">'+optHtml+'</select></div>'+
     lvBlock(wordPool())+
-    sec('להמשיך')+'<div class="tiles">'+
+    '<div class="tiles" style="margin-top:8px">'+
     wide('m-coral','#exam',ICON.trophy,'מבחן כללי',best,true)+
     wide('m-purple','#stories',ICON.book,'סיפורים','קצרים, בינוניים וארוכים')+
     '</div></div>';
-  var pWords='<div class="stack" style="gap:6px">'+
-    sec('תרגול','לפי היחידה שנבחרה')+'<div class="tiles">'+
+  var pPract='<div class="stack" style="gap:4px">'+
+    '<div class="muted" style="font-size:13px">לפי היחידה שנבחרה בעמוד הראשי</div><div class="tiles">'+
     tile('m-teal','#cards',ICON.cards,'כרטיסיות','בחירת רמה ונושא, חזרה מרווחת')+
     tile('m-orange','#match',ICON.match,'התאמה','ערבית ↔ עברית')+
     tile('m-purple','#quiz',ICON.quiz,'מבחן','נושא ורמה לבחירה')+
     '<button class="row m-green" data-act="names"><span class="ico">'+ICON.pin+'</span><span class="t"><span class="n">שמות ומקומות</span><span class="d">זיהוי במבחן</span></span></button>'+
-    '</div>'+
-    sec('כלים')+'<div class="tiles">'+
-    wide('m-slate','#vocab',ICON.search,'אוצר מילים','חיפוש בעברית ובערבית')+
-    wide('m-green','#lookup',ICON.blocks,'ניתוח מילה','תחילית, סיומת, שורש ובניין')+
-    wide('m-blue','#write',ICON.pen,'כתיבה בהקלדה','עברית ← ערבית, עם סימון טעויות')+
-    wide('m-orange','#pics',ICON.image,'תמונות וצירופי מילים','כותבים צירוף או משפט על תמונה')+
+    tile('m-blue','#write',ICON.pen,'כתיבה בהקלדה','עברית ← ערבית, עם סימון טעויות')+
+    tile('m-orange','#pics',ICON.image,'תמונות וציורים','כותבים צירוף או משפט על תמונה')+
     '</div></div>';
   var pQuran=quranTab();
-  var pGram='<div class="stack" style="gap:6px">'+
-    sec('כללים')+'<div class="tiles">'+
+  var pGram='<div class="stack" style="gap:4px">'+
+    '<div class="muted" style="font-size:13px">כללים, הטיות ובניית משפטים</div><div class="tiles">'+
     tile('m-blue','#principles',ICON.book,'עקרונות','הסבר ודוגמאות')+
     tile('m-orange','#sunmoon',ICON.sun,'שמש וירח','הסבר ותרגול')+
     tile('m-teal','#aid',ICON.pen,'תנועות עזר','כשהסוכון פוגש את ال')+
-    '</div>'+
-    sec('הטיות ובנייה')+'<div class="tiles">'+
     tile('m-green','#work',ICON.blocks,'מי לא שייך והטיות','זה וזו, פעלים')+
     tile('m-pink','#person',ICON.match,'התאמה לגוף','אני, אתה, הוא, אנחנו...')+
     tile('m-pink','#bnb',ICON.blocks,'גוף / בניין / שורש','לזהות ולכתוב')+
-    wide('m-pink','#sentence',ICON.blocks,'בניית משפט','קוביות מילים')+
+    tile('m-pink','#sentence',ICON.blocks,'בניית משפט','קוביות מילים')+
     '</div></div>';
   var wl=weakList(wordPool(),5);
   var weakHtml=wl.length?('<div class="stack-s"><h2 style="font-size:18px">מילים שכדאי לחזק</h2>'+
     '<div class="muted" style="font-size:14px">המילים שטעית בהן הכי הרבה. הן חוזרות בכרטיסיות לפני כל השאר.</div>'+weakRows(wl)+'</div>'):'';
-  var pUnits='<div class="stack" style="gap:20px">'+weakHtml+'<div class="stack-s"><h2 style="font-size:18px">יחידות</h2>'+
-    '<div class="muted" style="font-size:14px">בחר יחידה כדי לתרגל רק אותה. הבחירה חלה על כל מצבי התרגול.</div>'+'<div class="ugrid">'+units+'</div></div>'+
-    '<div class="foot">'+
+  var pUnits='<div class="stack" style="gap:12px">'+weakHtml+'<div class="stack-s" style="gap:6px">'+
+    '<div class="muted" style="font-size:13px">בחר יחידה כדי לתרגל רק אותה. הבחירה חלה על כל מצבי התרגול.</div>'+'<div class="ugrid">'+units+'</div></div></div>';
+  var pTools='<div class="stack" style="gap:4px">'+
+    '<div class="muted" style="font-size:13px">חיפוש, ניתוח והגדרות</div><div class="tiles">'+
+    wide('m-slate','#vocab',ICON.search,'אוצר מילים','חיפוש בעברית ובערבית')+
+    wide('m-green','#lookup',ICON.blocks,'ניתוח מילה','תחילית, סיומת, שורש ובניין')+
+    '</div>'+
+    '<div class="foot" style="padding-top:14px">'+
       '<div>ההתקדמות נשמרת בדפדפן של הטלפון הזה, ולכל אחד יש התקדמות משלו.</div>'+
       '<div>כדי לפתוח כמו אפליקציה: בתפריט הדפדפן בחר "הוסף למסך הבית".</div>'+
       (confirmReset
@@ -932,12 +932,12 @@ function home(){
       '<h1>תרגול ערבית מתחילים מתב"א</h1><div class="sub">ערבית ספרותית למתחילים · לפי חוברת הקורס</div></div>'+
     '<div class="seg tabs" role="group" aria-label="עמודים">'+
       HPAGES.map(function(n,i){ return '<button data-act="hpage" data-v="'+i+'" aria-pressed="'+(HP===i)+'">'+n+'</button>'; }).join('')+'</div>'+
-    '<div class="pager" id="pager">'+[pUnits,pQuran,pGram,pWords,pMain].map(function(h,k){ var i=HPAGES.length-1-k; return '<section class="pg" data-i="'+i+'" aria-label="'+HPAGES[i]+'">'+h+'</section>'; }).join('')+'</div>'+
+    '<div class="pager" id="pager">'+[pUnits,pQuran,pTools,pGram,pPract,pMain].map(function(h,k){ var i=HPAGES.length-1-k; return '<section class="pg" data-i="'+i+'" aria-label="'+HPAGES[i]+'">'+h+'</section>'; }).join('')+'</div>'+
     '</div>');
   pagerTo(HP,false); pagerFit();
   setTimeout(pagerFit,250); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(pagerFit);
 }
-var HP=0, HPAGES=['ראשי','מילים','דקדוק','קוראן','יחידות'];
+var HP=0, HPAGES=['ראשי','תרגול','דקדוק','כלים','קוראן','יחידות'];
 /* the pager is a left-to-right scroller whose sections are stored last-first, so page 0 sits at the right edge like the tabs */
 function pagerTo(i,smooth){
   var p=document.getElementById('pager'); if(!p||!p.scrollTo) return;
@@ -992,6 +992,7 @@ function topicList(){
   l.push(['names','שמות ומקומות',NAMES]);
   return l;
 }
+var CTOPEN=false;
 function cardsSetup(){
   fixScope();
   var pool=cardPool(), due=cardQueue().length;
@@ -1003,28 +1004,31 @@ function cardsSetup(){
     var n=curItems.filter(function(w){ return inBand(w,b[0]); }).length;
     return '<button data-act="cband" data-v="'+b[0]+'" aria-pressed="'+(S.band===b[0]||(!bandOf(S.band)&&b[0]==='all'))+'"'+(n?'':' disabled')+'>'+esc(b[1])+'</button>';
   }).join('');
-  var rows=topics.map(function(t){
+  var rows=CTOPEN?('<div class="tiles">'+topics.map(function(t){
     var n=t[2].filter(function(w){ return inBand(w,S.band); }).length;
-    var on=(S.scope===t[0]);
-    return '<button class="row pickrow m-teal" data-act="cscope" data-v="'+t[0]+'" aria-pressed="'+on+'"'+(n?'':' disabled')+'>'+
+    return '<button class="row pickrow m-teal" data-act="cscope" data-v="'+t[0]+'" aria-pressed="'+(S.scope===t[0])+'"'+(n?'':' disabled')+'>'+
       '<span class="tick">'+ICON.check+'</span>'+
       '<span class="t"><span class="n">'+esc(t[1])+'</span><span class="d">'+(n?pageRange(t[2].filter(function(w){ return inBand(w,S.band); })):'אין מילים בעמודים האלה')+'</span></span>'+
       '<span class="meta">'+n+'</span></button>';
-  }).join('');
+  }).join('')+'</div>'):'';
   var learned=pool.filter(function(w){ return S.cards[w.id]&&S.cards[w.id].b>=1; }).length;
   setView(bar('כרטיסיות','')+
     '<div class="stack" style="gap:6px">'+
     '<div class="sec"><h2>רמה</h2><i></i><span>לפי עמודי החוברת</span></div>'+
     '<div class="pick m-teal">'+picks+'</div>'+
-    '<div class="muted" style="font-size:13px">מילים מדפי עבודה משויכות לעמוד של היחידה שלהן.</div>'+
-    '<div class="sec"><h2>נושא</h2><i></i><span>'+pool.length+' מילים נבחרו</span></div>'+
-    '<div class="tiles">'+rows+'</div>'+
-    '<div class="muted" style="font-size:13px;padding-top:8px">'+learned+' מתוך '+pool.length+' כבר התחלת ללמוד · '+(due?due+' כרטיסים בתור לסבב הבא':'אין כרטיסים בתור, זה יהיה תרגול חופשי')+'</div>'+
+    '<div class="sec"><h2>נושא</h2><i></i><span>'+pool.length+' מילים</span></div>'+
+    '<div class="tiles"><button class="row m-teal'+(CTOPEN?' on':'')+'" data-act="ctopics" aria-expanded="'+CTOPEN+'">'+
+      '<span class="ico">'+ICON.blocks+'</span><span class="t"><span class="n">'+esc(cur?cur[1]:'כל החומר')+'</span>'+
+      '<span class="d">'+(CTOPEN?'סגור את הרשימה':'הקש כדי לבחור נושא אחר')+'</span></span>'+
+      '<span class="meta">'+pool.length+'</span></button></div>'+rows+
+    '<div class="muted" style="font-size:13px;padding-top:6px">'+learned+' מתוך '+pool.length+' כבר התחלת ללמוד · '+(due?due+' כרטיסים בתור לסבב הבא':'אין כרטיסים בתור, זה יהיה תרגול חופשי')+'</div>'+
+    '<div class="muted" style="font-size:12.5px">מילים מדפי עבודה משויכות לעמוד של היחידה שלהן.</div>'+
     '<div class="startbar m-teal"><button class="btn btn-primary" data-act="cstart"'+(pool.length?'':' disabled')+'>'+(pool.length?'התחל תרגול':'אין מילים לבחירה הזאת')+'</button></div>'+
     '</div>');
 }
+ACT.ctopics=function(){ CTOPEN=!CTOPEN; cardsSetup(); };
 ACT.cband=function(d){ S.band=d.v; save(); cardsSetup(); };
-ACT.cscope=function(d){ S.scope=d.v; save(); cardsSetup(); };
+ACT.cscope=function(d){ S.scope=d.v; CTOPEN=false; save(); cardsSetup(); window.scrollTo(0,0); };
 ACT.cstart=function(){ cardsRun(); window.scrollTo(0,0); };
 
 function cardsRun(){
