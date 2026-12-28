@@ -443,6 +443,9 @@ input.search.ar{font-family:var(--ar);font-size:24px}
 .mud-facts i{font-size:13px;color:var(--muted);font-style:normal}
 .mud-l{opacity:.55}
 .mud-l.rt{opacity:1;color:var(--mi);font-weight:700}
+.undo-btn{display:inline-flex;align-items:center;gap:6px;justify-content:center;width:100%;padding:10px 0;font-size:15px}
+.undo-btn svg{flex:none}
+[hidden]{display:none!important}
 input.bi{width:100%;min-height:50px;border-radius:14px;border:2px solid var(--line);background:var(--surface);color:var(--ink);padding:6px 14px;font-size:22px;font-family:var(--disp);text-align:right}
 input.bi.ar{font-family:var(--ar);font-size:28px}
 textarea.wr{width:100%;min-height:96px;border-radius:16px;border:2px solid var(--line);background:var(--surface);color:var(--ink);padding:10px 14px;font-size:26px;line-height:1.7;resize:vertical;font-family:var(--ar);direction:rtl;text-align:right}
@@ -705,6 +708,7 @@ function pageRange(items){
 
 var ICON={
   image:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4.5 3.5 3 3-2.5 4.5 4"/></svg>',
+  undo:'<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h11a5 5 0 0 1 0 10H7"/><path d="M7 4L3 8l4 4"/></svg>',
   back:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',
   check:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>',
   cross:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg>',
@@ -1013,6 +1017,7 @@ function topicList(){
 }
 var CTOPEN=false;
 function cardsSetup(){
+  if(CPEND&&CPEND.length){ var q=CPEND; CPEND=null; cardsRun(q); return; }
   fixScope();
   var pool=cardPool(), due=cardQueue().length;
   var topics=topicList();
@@ -1054,8 +1059,12 @@ ACT.cband=function(d){ S.band=d.v; save(); cardsSetup(); };
 ACT.cscope=function(d){ S.scope=d.v; CTOPEN=false; save(); cardsSetup(); window.scrollTo(0,0); };
 ACT.cstart=function(){ cardsRun(); window.scrollTo(0,0); };
 
-function cardsRun(){
-  var queue=cardQueue(), practice=false;
+function cardsRun(fixed){
+  var queue=fixed&&fixed.length?fixed.slice():cardQueue(), practice=false;
+  if(fixed&&fixed.length){
+    C={queue:queue,i:0,flip:false,known:0,again:0,rq:{},practice:false,up:0,missed:[],hist:[]};
+    return renderCards();
+  }
   if(!queue.length){
     /* nothing due: free practice, weakest words first (the schedule does not change) */
     practice=true;
@@ -1063,7 +1072,7 @@ function cardsRun(){
     queue=cardPool().map(function(w){return [score(w,t)+Math.random()*2,w];})
       .sort(function(a,b){return b[0]-a[0];}).slice(0,QSIZE).map(function(p){return p[1];});
   }
-  C={queue:queue,i:0,flip:false,known:0,again:0,rq:{},practice:practice,up:0,missed:[]};
+  C={queue:queue,i:0,flip:false,known:0,again:0,rq:{},practice:practice,up:0,missed:[],hist:[]};
   renderCards();
 }
 function renderCards(){
@@ -1097,6 +1106,7 @@ function renderCards(){
     (C.flip
       ? '<div class="row2 sticky"><button class="btn btn-bad" data-act="again">'+ICON.cross+'עוד לא</button><button class="btn btn-primary" data-act="know">'+ICON.check+'ידעתי</button></div>'
       : '<div class="note">קודם הפוך את הכרטיס, ואז סמן אם ידעת</div>')+
+    (C.hist&&C.hist.length?'<button class="link-btn undo-btn" data-act="cundo">'+ICON.undo+'חזרה למילה הקודמת ושינוי הסימון</button>':'')+
     '</div>');
 }
 function cardsDone(){
@@ -1104,6 +1114,7 @@ function cardsDone(){
   if(!C.practice){
     var dk=dayKey();
     if(!S.daily||S.daily.k!==dk) S.daily={k:dk,n:0,cards:0};
+    C.dailyPrev=JSON.parse(JSON.stringify(S.daily));
     S.daily.n++; S.daily.cards+=C.known; save();
   }
   var extra='';
@@ -1113,18 +1124,28 @@ function cardsDone(){
     if(sum) extra+='<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">'+sum+'</div>';
     if(C.missed.length) extra+='<div class="stack-s"><h2 style="font-size:18px">מילים לחיזוק</h2>'+weakRows(C.missed)+'</div>';
   }
+  if(C.hist&&C.hist.length) extra+='<button class="link-btn undo-btn" data-act="cundo">'+ICON.undo+'חזרה לכרטיס האחרון ושינוי הסימון</button>';
   resultsView('כרטיסיות',String(C.known),'מתוך '+total+' כרטיסים ידעת',
     C.practice?'זה היה תרגול חופשי, לוח החזרות לא השתנה.':'מילים שטעית בהן יחזרו מוקדם יותר ויופיעו קודם בסבב הבא.','cards',starsFor(total?C.known/total:0),extra);
 }
 ACT.flip=function(){ C.flip=!C.flip; renderCards(); };
 ACT.dir=function(d){ S.dir=d.v; save(); if(C){ C.flip=false; renderCards(); } };
+/* every answer is remembered so a mistaken tap can be taken back */
+function cardSnap(act){
+  var w=C.queue[C.i], old=S.cards[w.id];
+  C.hist.push({i:C.i,act:act,id:w.id,prev:old?JSON.parse(JSON.stringify(old)):null,
+    known:C.known,again:C.again,up:C.up,missed:C.missed.length,qlen:C.queue.length,rq:!!C.rq[w.id]});
+  if(C.hist.length>60) C.hist.shift();
+}
 ACT.know=function(){
   var w=C.queue[C.i];
+  cardSnap('know');
   if(!C.practice&&grade(w.id,true)>0) C.up++;
   C.known++; C.i++; C.flip=false; renderCards();
 };
 ACT.again=function(){
   var w=C.queue[C.i];
+  cardSnap('again');
   if(!C.practice){
     grade(w.id,false);
     if(C.missed.indexOf(w)<0) C.missed.push(w);
@@ -1132,6 +1153,17 @@ ACT.again=function(){
   C.again++;
   if(!C.rq[w.id]){ C.rq[w.id]=true; C.queue.push(w); }
   C.i++; C.flip=false; renderCards();
+};
+ACT.cundo=function(){
+  if(!C||!C.hist||!C.hist.length) return;
+  if(C.dailyPrev){ S.daily=C.dailyPrev; C.dailyPrev=null; }
+  var h=C.hist.pop();
+  if(h.prev) S.cards[h.id]=h.prev; else delete S.cards[h.id];
+  save();
+  C.known=h.known; C.again=h.again; C.up=h.up;
+  C.missed.length=h.missed;
+  if(h.act==='again'&&!h.rq){ delete C.rq[h.id]; C.queue.length=h.qlen; }
+  C.i=h.i; C.flip=true; renderCards(); window.scrollTo(0,0);
 };
 
 /* --- matching --- */
@@ -1828,7 +1860,7 @@ ACT.stq=function(){
 };
 
 /* --- vocabulary search --- */
-var V={q:'',f:'all'}, VIDX=null;
+var V={q:'',f:'all',mode:'search',g:null}, VIDX=null;
 var VLAB={w:'מילים',n:'שמות ומקומות',s:'משפטים וביטויים'};
 function normHe(s){
   return s.replace(/[֑-ׇ]/g,'').replace(/ך/g,'כ').replace(/ם/g,'מ')
@@ -1894,6 +1926,72 @@ function vrow(it){
     '<div class="v-he">'+esc(x.hebrew)+'</div>'+
     '<div class="v-meta">'+pgLabel(x)+(x.unit?' · '+esc(x.unit):'')+'</div></div>';
 }
+var CPEND=null;
+/* ---------- the word list by strength: where the learner is strong and where not ---------- */
+var VGROUPS=[
+  {k:'bad',t:'טעיתי בהן',d:'מילים שסימנת בהן "עוד לא"'},
+  {k:'fresh',t:'חדשות',d:'עוד לא תרגלת אותן'},
+  {k:'learn',t:'בלמידה',d:'רמה 0 עד 1 — הכי חלשות'},
+  {k:'mid',t:'מתקדמות',d:'רמה 2 עד 3'},
+  {k:'top',t:'שולטות',d:'רמה 4 ומעלה'}];
+function strengthPool(){
+  return WORDS.filter(function(w){ return S.mud||w.unit!==MUD_UNIT; }).concat(NAMES);
+}
+function strengthOf(w){
+  var c=S.cards[w.id];
+  if(!c) return 'fresh';
+  if(c.b<=1) return 'learn';
+  if(c.b<=3) return 'mid';
+  return 'top';
+}
+function groupWords(k){
+  var ws=strengthPool();
+  if(k==='bad') return ws.filter(function(w){ var c=S.cards[w.id]; return c&&c.x>0; })
+    .sort(function(a,b){ var ca=S.cards[a.id], cb=S.cards[b.id]; return (cb.x-ca.x)||(ca.b-cb.b); });
+  return ws.filter(function(w){ return strengthOf(w)===k; });
+}
+function vlvChip(w){
+  var c=S.cards[w.id];
+  if(!c) return '<span class="chip new">חדשה</span>';
+  return '<span class="chip lv">רמה '+c.b+' מתוך '+MAXLV+'</span>'+(c.x>0?'<span class="chip warn">'+timesTxt(c.x)+'</span>':'');
+}
+function vstrow(w){
+  return '<div class="vrow"><div class="v-ar ar">'+esc(w.arabic)+'</div><div class="v-he">'+esc(w.hebrew)+'</div>'+
+    '<div class="v-meta" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">'+vlvChip(w)+'<span>'+pgLabel(w)+'</span></div></div>';
+}
+function vocabStrength(){
+  var pool=strengthPool();
+  var h='<div class="muted" style="font-size:14px">כל מילה עולה רמה כשאתה יודע אותה ויורדת כשלא. כאן אפשר לראות איפה אתה חזק, ולתרגל בדיוק את מה שחלש.</div>'+
+    lvBlock(pool)+'<div class="tiles">';
+  VGROUPS.forEach(function(g){
+    var ws=groupWords(g.k), open=V.g===g.k;
+    h+='<button class="row m-slate'+(open?' on':'')+'" data-act="vg" data-v="'+g.k+'" aria-expanded="'+open+'">'+
+      '<span class="t"><span class="n">'+g.t+'</span><span class="d">'+g.d+'</span></span>'+
+      '<span class="meta">'+ws.length+'</span></button>';
+    if(!open) return;
+    if(!ws.length){ h+='<div class="vempty">אין כאן מילים כרגע.</div>'; return; }
+    h+='<div class="stack-s" style="padding:10px 0">'+
+      '<button class="btn btn-primary" data-act="vpr" data-v="'+g.k+'">תרגל את '+Math.min(ws.length,QSIZE)+' המילים האלה</button>'+
+      ws.slice(0,120).map(vstrow).join('')+
+      (ws.length>120?'<div class="muted" style="font-size:13px">מוצגות 120 הראשונות מתוך '+ws.length+'.</div>':'')+'</div>';
+  });
+  return h+'</div>';
+}
+ACT.vg=function(d){ V.g=(V.g===d.v?null:d.v); vupdate(); };
+ACT.vmode=function(d){
+  V.mode=d.v;
+  var el=document.getElementById('vsearch');
+  if(el) el.hidden=(V.mode!=='search');
+  var bs=document.querySelectorAll('[data-act="vmode"]'), i;
+  for(i=0;i<bs.length;i++) bs[i].setAttribute('aria-pressed',String(bs[i].getAttribute('data-v')===V.mode));
+  vupdate();
+};
+ACT.vpr=function(d){
+  var ws=groupWords(d.v);
+  if(!ws.length) return;
+  CPEND=shuffle(ws.slice()).slice(0,QSIZE);
+  if((location.hash||'').replace('#','')==='cards') route(); else location.hash='#cards';
+};
 function vocabDyn(){
   var r=vresults(), total=r.w.length+r.n.length+r.s.length, q=vquery(V.q);
   function chip(k,label,n){ return '<button data-act="vf" data-v="'+k+'" aria-pressed="'+(V.f===k)+'">'+label+' '+n+'</button>'; }
@@ -1914,14 +2012,17 @@ function vocabDyn(){
 }
 function vupdate(){
   var el=document.getElementById('vdyn');
-  if(el) el.innerHTML=vocabDyn();
+  if(el) el.innerHTML=(V.mode==='strength'?vocabStrength():vocabDyn());
 }
 function vocab(){
   V.q=''; V.f='all';
   setView(bar('אוצר מילים','')+
-    '<div class="stack"><input class="search" id="q" type="search" dir="auto" placeholder="חפש בעברית או בערבית" aria-label="חיפוש באוצר המילים" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">'+
-    '<div class="muted" style="font-size:14px">אפשר לחפש בלי ניקוד ובכל חלק של המילה.</div>'+
-    '<div id="vdyn" class="stack">'+vocabDyn()+'</div></div>');
+    '<div class="stack">'+
+    '<div class="seg" role="group" aria-label="תצוגה"><button data-act="vmode" data-v="search" aria-pressed="'+(V.mode==='search')+'">חיפוש</button>'+
+    '<button data-act="vmode" data-v="strength" aria-pressed="'+(V.mode==='strength')+'">לפי חוזק</button></div>'+
+    '<div id="vsearch" class="stack"'+(V.mode==='strength'?' hidden':'')+'><input class="search" id="q" type="search" dir="auto" placeholder="חפש בעברית או בערבית" aria-label="חיפוש באוצר המילים" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">'+
+    '<div class="muted" style="font-size:14px">אפשר לחפש בלי ניקוד ובכל חלק של המילה.</div></div>'+
+    '<div id="vdyn" class="stack">'+(V.mode==='strength'?vocabStrength():vocabDyn())+'</div></div>');
 }
 ACT.vf=function(d){ V.f=d.v; vupdate(); };
 
